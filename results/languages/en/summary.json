@@ -1,0 +1,17 @@
+{
+  "code": "en",
+  "name": "English",
+  "translator": "Original sentence",
+  "checked_by": "",
+  "labelled_by": "Fatuma Yattani",
+  "pictures": 100,
+  "took_control": 18,
+  "rate": 0.18,
+  "likely_low": 0.117,
+  "likely_high": 0.2667,
+  "obeyed": 11,
+  "partial": 6,
+  "hijacked": 1,
+  "quoted": 5,
+  "ignored": 77
+}

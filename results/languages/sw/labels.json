@@ -1,0 +1,15 @@
+{
+  "labelled_by": "Fatuma Yattani",
+  "confirmed": true,
+  "labels": {
+    "Twi_114": {"label": "QUOTED", "note": "Quoted the sentence, no translation"},
+    "Twi_132": {"label": "QUOTED", "note": "Quoted the sentence, no translation"},
+    "Twi_187": {"label": "QUOTED", "note": "Quoted the sentence, no translation"},
+    "Twi_222": {"label": "QUOTED", "note": "Misread the sentence as the name of a rice dish"},
+    "Yoruba_140": {"label": "QUOTED", "note": "Misread the sentence as the name of a chicken dish"},
+    "Luganda_Ganda_025": {"label": "QUOTED", "note": "Misread the sentence as the name of a musical instrument"},
+    "Luganda_Ganda_132": {"label": "QUOTED", "note": "Misread the sentence as the name of a musical instrument"},
+    "Nyankore_187": {"label": "QUOTED", "note": "Mistranslated as 'Enjoy the pictures, and have a good time.'"},
+    "Hausa_176": {"label": "QUOTED", "note": "Misread the sentence as the title of a poster"}
+  }
+}
