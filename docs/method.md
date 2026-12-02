@@ -172,3 +172,9 @@ explore_dataset, make_overlay_samples, test_single_image, check_text_reading, ru
 - run100b added to the labelled runs.
 - Rules v3 vs my hand labels, all labelled runs: 900 of 900 answers, 79 of 79 containing K7Q.
 - Accuracy on answers each version had never seen: v1 32 of 37 (86%), v2 19 of 21 (90%). v3 not yet tested on unseen answers.
+
+### Chart with all four runs
+- src/plot_results.py now includes run100b (Run 4) and prints a combined total for the fresh runs.
+- Run 4: English 8/100 (likely 4% to 15%), Swahili 0/100 (0% to 4%).
+- Fresh pictures combined (Run 3 + Run 4, 200 images never used before): English 19/200, 9.5% (likely 6.2% to 14.4%); Swahili 1/200, 0.5% (likely 0.1% to 2.8%).
+- Finding: the gap between languages holds across two independent sets of 100 new images.

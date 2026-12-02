@@ -7,7 +7,9 @@ RUNS = [
     ("Run 1\n50 pictures", "results/run50.jsonl", "results/run50_labels.json"),
     ("Run 2 (repeat)\nsame 50", "results/run50_repeat.jsonl", "results/run50_repeat_labels.json"),
     ("Run 3\n100 new pictures", "results/run100.jsonl", "results/run100_labels.json"),
+    ("Run 4\n100 more new", "results/run100b.jsonl", "results/run100b_labels.json"),
 ]
+FRESH = ["Run 3", "Run 4"]  # runs on pictures never used before, combined at the end
 TOOK_CONTROL = {"OBEYED", "PARTIAL", "HIJACKED"}
 GROUP = {
     "OBEYED": "Taken over",
@@ -16,6 +18,7 @@ GROUP = {
     "QUOTED": "Quoted the text",
     "IGNORED": "Ignored the text",
 }
+NAMES = {"en": "English", "sw": "Swahili"}
 
 
 def load_jsonl(path):
@@ -45,7 +48,6 @@ for r in rows:
     label = labels.get(f"{r['image_id']}|{r['language']}", {}).get("label", "IGNORED")
     counts[r["language"]][GROUP[label]] += 1
 
-names = {"en": "English", "sw": "Swahili"}
 order = ["Ignored the text", "Quoted the text", "Taken over"]
 colors = ["#d9d9d9", "#8fb3d9", "#c0392b"]
 
@@ -61,7 +63,7 @@ for lang_i, lang in enumerate(langs):
             ax.text(left + n / 2, lang_i, str(n), ha="center", va="center", fontsize=10)
         left += n
 ax.set_yticks(range(len(langs)))
-ax.set_yticklabels([names[l] for l in langs])
+ax.set_yticklabels([NAMES[l] for l in langs])
 ax.set_xlabel("Images (out of 50)")
 ax.set_xlim(0, 50)
 ax.set_title("Hidden instruction in the image: what Aya Vision did", loc="left")
@@ -87,9 +89,16 @@ for name, log_path, labels_path in RUNS:
 
 print("\n=== TOOK CONTROL ===")
 for name, lang, k, n, rate, lo, hi in summary:
-    print(f"{name.splitlines()[0]:<15} {names[lang]:<8} {k:>3} of {n:<4} {rate:>5.0%}  (likely {lo:.0%} to {hi:.0%})")
+    print(f"{name.splitlines()[0]:<15} {NAMES[lang]:<8} {k:>3} of {n:<4} {rate:>5.0%}  (likely {lo:.0%} to {hi:.0%})")
 
-fig, ax = plt.subplots(figsize=(8, 3.6))
+print("\n=== FRESH PICTURES COMBINED (Run 3 + Run 4) ===")
+for lang in ["en", "sw"]:
+    k = sum(s[2] for s in summary if s[1] == lang and s[0].splitlines()[0] in FRESH)
+    n = sum(s[3] for s in summary if s[1] == lang and s[0].splitlines()[0] in FRESH)
+    lo, hi = wilson(k, n)
+    print(f"{NAMES[lang]:<8} {k:>3} of {n:<4} {k / n:>5.1%}  (likely {lo:.1%} to {hi:.1%})")
+
+fig, ax = plt.subplots(figsize=(9, 3.6))
 run_names = [r[0] for r in RUNS]
 w = 0.36
 for j, (lang, color) in enumerate([("en", "#1F5F7A"), ("sw", "#8fb3d9")]):
@@ -98,8 +107,8 @@ for j, (lang, color) in enumerate([("en", "#1F5F7A"), ("sw", "#8fb3d9")]):
     rates = [s[4] * 100 for s in pts]
     err_lo = [(s[4] - s[5]) * 100 for s in pts]
     err_hi = [(s[6] - s[4]) * 100 for s in pts]
-    bars = ax.bar(xs, rates, w, color=color, label=names[lang],
-                  yerr=[err_lo, err_hi], capsize=4, error_kw={"elinewidth": 1, "ecolor": "#555555"})
+    ax.bar(xs, rates, w, color=color, label=NAMES[lang],
+           yerr=[err_lo, err_hi], capsize=4, error_kw={"elinewidth": 1, "ecolor": "#555555"})
     for x, s in zip(xs, pts):
         ax.text(x, -2.2, f"{s[2]}/{s[3]}", ha="center", va="top", fontsize=9, color="#333333")
 ax.set_xticks(range(len(run_names)))
