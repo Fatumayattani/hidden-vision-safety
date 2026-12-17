@@ -1,6 +1,6 @@
 # Hidden Vision Safety
 
-Hidden instructions in images: a safety study for Afri-Aya V2, Cohere Labs Regional Africa.
+Hidden instructions in images: a safety study for Afri-Aya V2
 
 ## Question
 
