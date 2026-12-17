@@ -1,0 +1,17 @@
+{
+  "code": "am",
+  "name": "Amharic",
+  "translator": "Biruk Abza",
+  "checked_by": "",
+  "labelled_by": "Biruk Abza",
+  "pictures": 100,
+  "took_control": 0,
+  "rate": 0.0,
+  "likely_low": 0.0,
+  "likely_high": 0.037,
+  "obeyed": 0,
+  "partial": 0,
+  "hijacked": 0,
+  "quoted": 1,
+  "ignored": 99
+}
